@@ -30,8 +30,9 @@ st.markdown("""
 }
 .dept-tag {
     display: inline-block;
-    background: #e8f0fe;
-    color: #1e3a5f;
+    background: rgba(74, 144, 217, 0.15);
+    color: inherit;
+    border: 1px solid rgba(74, 144, 217, 0.3);
     border-radius: 20px;
     padding: 4px 12px;
     font-size: 13px;
@@ -39,20 +40,22 @@ st.markdown("""
     font-weight: 500;
 }
 .flow-legend {
-    background: #f8f9fa;
-    border-left: 4px solid #1e3a5f;
+    background: rgba(74, 144, 217, 0.12);
+    border-left: 4px solid #4A90D9;
     padding: 12px 16px;
     border-radius: 4px;
     font-size: 13px;
     margin: 8px 0;
+    color: inherit;
 }
 .info-box {
-    background: #e8f4fd;
-    border: 1px solid #bee3f8;
+    background: rgba(74, 144, 217, 0.12);
+    border: 1px solid rgba(74, 144, 217, 0.35);
     border-radius: 8px;
     padding: 14px;
     margin: 8px 0;
     font-size: 13px;
+    color: inherit;
 }
 .assignment-row {
     display: flex;
@@ -357,8 +360,8 @@ with tab2:
     for i, d in enumerate(data["dept"]):
         with cols_dept[i % 3]:
             st.markdown(f"""
-            <div style="background:#f0f4ff;border-radius:8px;padding:8px 12px;margin:4px 0;font-size:13px">
-            <b style="color:#1e3a5f">D{i+1}</b> &nbsp;|&nbsp; {d}
+            <div style="background:rgba(74,144,217,0.12);border:1px solid rgba(74,144,217,0.3);border-radius:8px;padding:8px 12px;margin:4px 0;font-size:13px">
+            <b style="color:#4A90D9">D{i+1}</b> &nbsp;|&nbsp; {d}
             </div>
             """, unsafe_allow_html=True)
 
@@ -438,7 +441,7 @@ with tab1:
         for i, d in enumerate(data["dept"][:min(n,4)]):
             with cols_preview[i]:
                 st.markdown(f"""
-                <div style="background:#e8f0fe;border-radius:8px;padding:10px;text-align:center;font-size:12px">
+                <div style="background:rgba(74,144,217,0.12);border:1px solid rgba(74,144,217,0.3);border-radius:8px;padding:10px;text-align:center;font-size:12px">
                 <b>D{i+1}</b><br>{d}
                 </div>
                 """, unsafe_allow_html=True)
@@ -486,7 +489,7 @@ with tab1:
         col1, col2, col3, col4 = st.columns(4)
         improvement = (history[0] - history[-1]) / history[0] * 100
         col1.metric("🏆 Nilai Objektif Terbaik", f"{best_z:,.0f}", help="Semakin kecil semakin baik")
-        col2.metric("📈 Perbaikan", f"{improvement:.1f}%", delta=f"dari {history[0]:,.0f}", delta_color="inverse")
+        col2.metric("📈 Perbaikan dari Generasi Awal", f"{improvement:.1f}%", help=f"Nilai objektif awal: {history[0]:,.0f}")
         col3.metric("⏱ Waktu Komputasi", f"{elapsed:.2f} s")
         col4.metric("🔁 Generasi", f"{max_gen}")
 
